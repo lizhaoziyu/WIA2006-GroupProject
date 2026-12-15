@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FixBoard FCSIT — Campus Problem &amp; Maintenance Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="split">
+    <!-- Wide Layout: macOS-style Liquid Glass Sidebar (>= 900px) -->
+    <aside class="sidebar glass" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <div>
+          <div class="t-headline">FixBoard FCSIT</div>
+          <div class="t-caption-1 t-secondary">Universiti Malaya</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Workspace</div>
+      <div id="sidebar-nav"></div>
+
+      <div class="sidebar-section-label" style="margin-top: auto;">Demo Tools</div>
+      <button type="button" class="sidebar-item" id="btn-qr-sim-side">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h6"/></svg>
+        <span>Simulate QR Scan</span>
+      </button>
+      <button type="button" class="sidebar-item" id="btn-reset-demo-side">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Reset Demo Data</span>
+      </button>
+    </aside>
+
+    <div class="app">
+      <!-- Sticky Liquid Glass Toolbar -->
+      <header class="toolbar glass">
+        <div class="toolbar-brand toolbar-brand--mobile">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span class="t-headline">FixBoard</span>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Switch user role">
+          <button type="button" data-role="student" aria-pressed="true">Student</button>
+          <button type="button" data-role="admin" aria-pressed="false">Admin</button>
+          <button type="button" data-role="tech" aria-pressed="false">Technician</button>
+        </div>
+
+        <button type="button" class="btn btn--plain btn--sm" id="btn-qr-sim-top" aria-label="Simulate room QR scan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h6"/></svg>
+          <span>QR</span>
+        </button>
+      </header>
+
+      <!-- Main Content Layer -->
+      <main class="screen" id="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Narrow Layout: iOS-style Floating Liquid Glass Tab Bar (< 900px) -->
+  <nav class="tabbar glass" id="mobile-tabbar" aria-label="Bottom navigation"></nav>
+
+  <!-- Modal Sheet -->
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
