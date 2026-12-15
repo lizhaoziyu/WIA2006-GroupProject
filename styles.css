@@ -1,20 +1,12 @@
-/*
- * FixBoard FCSIT — Apple-style tokens and components for web output.
- * Based on dickwu/apple-design-skill (assets/apple-style.css & references/tokens.md).
- */
-
-/* ---------- Tokens: Light Mode (Default) ---------- */
 :root {
   color-scheme: light dark;
 
-  /* Semantic Backgrounds */
   --bg: #ffffff;
   --bg-2: #f2f2f7;
   --bg-grouped: #f2f2f7;
   --bg-cell: #ffffff;
   --bg-elevated: #f2f2f7;
 
-  /* Text */
   --label: #000000;
   --label-2: rgba(60, 60, 67, 0.73);
   --label-3: rgba(60, 60, 67, 0.3);
@@ -22,14 +14,12 @@
   --placeholder: rgba(60, 60, 67, 0.76);
   --separator: rgba(60, 60, 67, 0.29);
 
-  /* Fills */
   --fill: rgba(120, 120, 128, 0.2);
   --fill-2: rgba(120, 120, 128, 0.12);
   --switch-off: #e9e9eb;
   --segment-selected: #ffffff;
   --segment-track: rgba(118, 118, 128, 0.12);
 
-  /* System Colors (WCAG >= 4.5:1 verified pairs) */
   --accent: #007aff;
   --accent-fill: #0071ec;
   --accent-text: #0062ce;
@@ -42,12 +32,10 @@
   --orange-bg: rgba(255, 149, 0, 0.14);
   --gray: #636366;
 
-  /* Liquid Glass Materials (Navigation & Controls only) */
   --glass-bg: rgba(255, 255, 255, 0.65);
   --glass-border: rgba(255, 255, 255, 0.6);
   --glass-highlight: rgba(255, 255, 255, 0.7);
 
-  /* Radii & Spacing */
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 22px;
@@ -60,7 +48,6 @@
   --space-6: 24px;
   --space-8: 32px;
 
-  /* Typography (iOS Dynamic Type default in rem) */
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --text-large-title: 2.125rem;
@@ -75,13 +62,11 @@
   --text-caption-1: 0.75rem;
   --text-caption-2: 0.6875rem;
 
-  /* Motion */
   --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
   --dur-base: 0.35s;
   --dur-fast: 0.15s;
 }
 
-/* ---------- Tokens: Dark Mode (System preference) ---------- */
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #000000;
@@ -117,7 +102,6 @@
   }
 }
 
-/* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -136,7 +120,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* ---------- Typography ---------- */
 .t-large-title { font-size: var(--text-large-title); line-height: 41px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
 .t-title-1     { font-size: var(--text-title-1); line-height: 34px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
 .t-title-2     { font-size: var(--text-title-2); line-height: 28px; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
@@ -152,7 +135,6 @@ body {
 .t-accent      { color: var(--accent-text); }
 .t-mono        { font-family: var(--font-mono); }
 
-/* ---------- Liquid Glass (Navigation & Controls ONLY) ---------- */
 .glass {
   background: var(--glass-bg);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -161,7 +143,6 @@ body {
   box-shadow: inset 0 1px 0 var(--glass-highlight), 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* ---------- Layout ---------- */
 .app {
   min-height: 100vh;
   min-height: 100dvh;
@@ -176,7 +157,6 @@ body {
 
 .sidebar { display: none; }
 
-/* Sticky Toolbar */
 .toolbar {
   position: sticky;
   top: 0;
@@ -211,7 +191,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Bottom Floating Tab Bar (Narrow < 900px) */
 .tabbar {
   position: fixed;
   left: 50%;
@@ -249,7 +228,6 @@ body {
   background: var(--fill-2);
 }
 
-/* Wide Layout (>= 900px: macOS-like Sidebar) */
 @media (min-width: 900px) {
   .tabbar { display: none; }
   .split { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
@@ -310,7 +288,6 @@ body {
   font-weight: 600;
 }
 
-/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -340,7 +317,6 @@ body {
   border-radius: 6px;
 }
 
-/* ---------- Segmented Control ---------- */
 .segmented {
   display: inline-flex;
   padding: 2px;
@@ -371,7 +347,6 @@ body {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 8px rgba(0, 0, 0, 0.06);
 }
 
-/* ---------- Switch (Toggle) ---------- */
 .switch {
   position: relative;
   width: 51px;
@@ -399,7 +374,6 @@ body {
 .switch[aria-checked="true"] { background: var(--green-fill); }
 .switch[aria-checked="true"]::after { transform: translateX(20px); }
 
-/* ---------- Grouped Lists & Cards (Content Layer) ---------- */
 .page-header {
   padding: var(--space-5) 0 var(--space-4);
   display: flex;
@@ -461,7 +435,6 @@ body {
   margin-bottom: var(--space-4);
 }
 
-/* ---------- Form Fields ---------- */
 .field,
 .select-field {
   width: 100%;
@@ -477,7 +450,6 @@ body {
 .field:focus,
 .select-field:focus { outline: 2px solid var(--accent); outline-offset: 0; }
 
-/* ---------- FixBoard Specific Components ---------- */
 .room-banner {
   display: flex;
   align-items: center;
@@ -620,7 +592,6 @@ body {
   border-top: 0.5px solid var(--separator);
 }
 
-/* Monthly Stats Bars */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -662,7 +633,6 @@ body {
   background: var(--accent-fill);
 }
 
-/* Modal Sheet */
 .sheet-backdrop {
   position: fixed;
   inset: 0;
@@ -729,7 +699,6 @@ body {
 }
 .toast[hidden] { display: none; }
 
-/* Reduced Motion & Transparency */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

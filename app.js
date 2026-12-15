@@ -1,5 +1,3 @@
-/* FixBoard FCSIT — Interactive Prototype Logic (No backend required; uses localStorage) */
-
 const STORAGE_KEY = "fixboard_fcsit_v1";
 
 const ROOMS = [
@@ -259,14 +257,12 @@ function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (_) {}
 }
-
-// Check URL ?room=B302 for QR scan pre-fill
 const urlParams = new URLSearchParams(window.location.search);
 const qrRoom = urlParams.get("room");
 
 const ui = {
-  role: "student", // student | admin | tech
-  tab: "report",   // report | board | admin | tech | stats
+  role: "student",
+  tab: "report",
   selectedRoom: qrRoom && ROOMS.includes(qrRoom) ? qrRoom : "B302",
   selectedCategory: "aircon",
   reportNote: "",
@@ -280,7 +276,6 @@ function getCategory(id) {
 }
 
 function computePriority(ticket) {
-  // Rule 1: severity + people waiting + days waiting
   return ticket.severity * 4 + ticket.votes * 2 + ticket.daysWaiting;
 }
 
@@ -306,8 +301,6 @@ function showToast(msg) {
     el.hidden = true;
   }, 2600);
 }
-
-// Navigation definitions per role
 function getTabsForRole(role) {
   if (role === "student") {
     return [
@@ -386,8 +379,6 @@ function renderReportView() {
         <p class="t-subhead t-secondary">Scan a room QR code or select a room below. You get a tracking number immediately.</p>
       </div>
     </div>
-
-    <!-- Room Pre-filled Banner -->
     <div class="room-banner">
       <div>
         <div class="t-footnote t-secondary">Current Room (QR Pre-filled)</div>
@@ -402,8 +393,6 @@ function renderReportView() {
         </select>
       </div>
     </div>
-
-    <!-- Category Grid -->
     <div class="section-header"><span>1. What needs attention?</span></div>
     <div class="category-grid" role="group" aria-label="Problem category">
       ${CATEGORIES.map(
@@ -414,8 +403,6 @@ function renderReportView() {
         </button>`
       ).join("")}
     </div>
-
-    <!-- Duplicate Detection Banner -->
     ${
       dup
         ? `
@@ -436,8 +423,6 @@ function renderReportView() {
       </div>`
         : ""
     }
-
-    <!-- Optional One-line Note -->
     <div class="section-header">
       <span>2. One-line detail ${ui.selectedCategory === "other" ? "(Required for ideas)" : "(Optional)"}</span>
     </div>
@@ -452,8 +437,6 @@ function renderReportView() {
         value="${ui.reportNote.replace(/"/g, "&quot;")}"
       >
     </div>
-
-    <!-- Rules 2 & 3 -->
     <div class="section-header"><span>3. Special Routing Rules</span></div>
     <div class="list">
       <div class="list-row">
@@ -713,8 +696,6 @@ function renderStatsView() {
     </div>
   `;
 }
-
-// Modal Sheet Helpers
 function openSheet(html) {
   const backdrop = document.getElementById("sheet-backdrop");
   document.getElementById("sheet-body").innerHTML = html;
@@ -861,7 +842,6 @@ function openResolveSheet(id) {
 }
 
 function attachViewHandlers() {
-  // Room select
   const roomSel = document.getElementById("room-select");
   if (roomSel) {
     roomSel.addEventListener("change", () => {
@@ -869,24 +849,18 @@ function attachViewHandlers() {
       render();
     });
   }
-
-  // Category buttons
   document.querySelectorAll("[data-cat]").forEach((btn) => {
     btn.addEventListener("click", () => {
       ui.selectedCategory = btn.dataset.cat;
       render();
     });
   });
-
-  // Note input
   const noteInput = document.getElementById("note-input");
   if (noteInput) {
     noteInput.addEventListener("input", () => {
       ui.reportNote = noteInput.value;
     });
   }
-
-  // Toggles
   const togEm = document.getElementById("toggle-emergency");
   if (togEm) {
     togEm.addEventListener("click", () => {
@@ -904,8 +878,6 @@ function attachViewHandlers() {
       render();
     });
   }
-
-  // Duplicate Me Too
   const dupBtn = document.getElementById("btn-dup-metoo");
   if (dupBtn) {
     dupBtn.addEventListener("click", () => {
@@ -925,8 +897,6 @@ function attachViewHandlers() {
   if (viewDup) {
     viewDup.addEventListener("click", () => openTicketDetail(Number(viewDup.dataset.id)));
   }
-
-  // Submit new report
   const submitBtn = document.getElementById("btn-submit-report");
   if (submitBtn) {
     submitBtn.addEventListener("click", () => {
@@ -965,8 +935,6 @@ function attachViewHandlers() {
       showToast(`Submitted! Your ticket number is #${newTicket.id}`);
     });
   }
-
-  // Board Me Too & Details
   document.querySelectorAll("[data-metoo]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = Number(btn.dataset.metoo);
@@ -984,8 +952,6 @@ function attachViewHandlers() {
   document.querySelectorAll("[data-detail]").forEach((btn) => {
     btn.addEventListener("click", () => openTicketDetail(Number(btn.dataset.detail)));
   });
-
-  // Admin actions
   document.querySelectorAll("[data-receive]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = Number(btn.dataset.receive);
@@ -1010,8 +976,6 @@ function attachViewHandlers() {
 
 function render() {
   renderNav();
-
-  // Sync role buttons
   document.querySelectorAll("[data-role]").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.role === ui.role));
   });
@@ -1025,8 +989,6 @@ function render() {
 
   attachViewHandlers();
 }
-
-// Global Controls
 document.querySelectorAll("[data-role]").forEach((btn) => {
   btn.addEventListener("click", () => {
     ui.role = btn.dataset.role;

@@ -8,7 +8,6 @@
 </head>
 <body>
   <div class="split">
-    <!-- Wide Layout: macOS-style Liquid Glass Sidebar (>= 900px) -->
     <aside class="sidebar glass" aria-label="Primary navigation">
       <div class="sidebar-header">
         <span class="brand-mark" aria-hidden="true">
@@ -35,7 +34,6 @@
     </aside>
 
     <div class="app">
-      <!-- Sticky Liquid Glass Toolbar -->
       <header class="toolbar glass">
         <div class="toolbar-brand toolbar-brand--mobile">
           <span class="brand-mark" aria-hidden="true">
@@ -56,15 +54,12 @@
         </button>
       </header>
 
-      <!-- Main Content Layer -->
       <main class="screen" id="main-content" tabindex="-1"></main>
     </div>
   </div>
 
-  <!-- Narrow Layout: iOS-style Floating Liquid Glass Tab Bar (< 900px) -->
   <nav class="tabbar glass" id="mobile-tabbar" aria-label="Bottom navigation"></nav>
 
-  <!-- Modal Sheet -->
   <div class="sheet-backdrop" id="sheet-backdrop" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <div class="sheet-grabber" aria-hidden="true"></div>
@@ -72,7 +67,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js"></script>
