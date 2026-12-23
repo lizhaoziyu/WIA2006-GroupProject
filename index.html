@@ -48,10 +48,16 @@
           <button type="button" data-role="tech" aria-pressed="false">Technician</button>
         </div>
 
-        <button type="button" class="btn btn--plain btn--sm" id="btn-qr-sim-top" aria-label="Simulate room QR scan">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h6"/></svg>
-          <span>QR</span>
-        </button>
+        <div class="toolbar-actions">
+          <a href="https://forms.gle/Yc3QW2pwKc9ei28B7" target="_blank" rel="noopener noreferrer" class="btn btn--plain btn--sm" aria-label="Send feedback on Google Forms">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+            <span class="toolbar-action-label">Feedback</span>
+          </a>
+          <button type="button" class="btn btn--plain btn--sm" id="btn-qr-sim-top" aria-label="Simulate room QR scan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h6"/></svg>
+            <span>QR</span>
+          </button>
+        </div>
       </header>
 
       <main class="screen" id="main-content" tabindex="-1"></main>
